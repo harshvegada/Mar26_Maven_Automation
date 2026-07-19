@@ -1,5 +1,7 @@
 package pages;
 
+import io.qameta.allure.Allure;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 
@@ -21,18 +23,24 @@ public class RestauarantMenuPage extends CommonPage {
         waitForElementVisibility(By.xpath(PROCEED_TO_CHECKOUT_BTN));
     }
 
+    @Step("Click on Proceed to Checkout button")
     public void clickOnProceedToCheckout() {
         clickOnElement(By.xpath(PROCEED_TO_CHECKOUT_BTN));
     }
 
     public String getRestaurantName() {
-        return getTextFromElement(By.xpath(RESTAURANT_NAME));
+        String restaurantName = getTextFromElement(By.xpath(RESTAURANT_NAME));
+        Allure.step("Restaurant name is: " + restaurantName);
+        return restaurantName;
     }
 
     public String getFirstAvailableDish() {
-        return getTextFromElement(By.xpath(FIRST_AVAILABLE_DISH));
+        String firstAvailableDish = getTextFromElement(By.xpath(FIRST_AVAILABLE_DISH));
+        Allure.step("First available dish is: " + firstAvailableDish);
+        return firstAvailableDish;
     }
 
+    @Step("Set quantity of dish '{0}' to {1}")
     public void setQuantityOfGivenDish(String dish, int quantity) {
         clickOnElement(By.xpath(String.format(DISH_QUANTITY_INPUT, dish)));
         for (int count = 1; count <= quantity; count++) {
@@ -41,6 +49,8 @@ public class RestauarantMenuPage extends CommonPage {
     }
 
     public String getSubTotal() {
-        return getTextFromElement(By.xpath(SUB_TOTAL));
+        String totalPayableAmt = getTextFromElement(By.xpath(SUB_TOTAL));
+        Allure.step("Sub total amount is: " + totalPayableAmt);
+        return totalPayableAmt;
     }
 }

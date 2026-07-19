@@ -2,6 +2,7 @@ package pages;
 
 import base.BrowserActions;
 import constant.FilePaths;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import utility.PropertyOperations;
 
@@ -22,6 +23,7 @@ public class LoginPage extends CommonPage {
     private final String USER_AUTO_FILL_BUTTON = "//button[@data-email='user@technocredits.com']";
     private final String LOGIN_BUTTON = "//button[@data-testid='login-submit-btn']";
 
+    @Step("Login to the application with default credentials from config file")
     public void doLogin() {
         System.out.println("STEP - Enter Student id");
         setTextOnElement(By.xpath(STUDENT_ID_INPUT), configProperty.getValue(BrowserActions.getEnv() + ".STUDENTID"));

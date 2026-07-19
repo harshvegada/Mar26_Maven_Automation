@@ -1,6 +1,8 @@
 package testscripts;
 
 import constant.FilePaths;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
@@ -12,11 +14,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+
+@Epic("Order Management")
 public class Tc2_1 extends TestBase {
 
     PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
 
     @Test
+    @Story("Story-1: Order Placement")
     public void verifyPlaceOrderFeature() {
         FindFoodPage findFoodPage = new FindFoodPage();
         findFoodPage.waitForPageLoad();

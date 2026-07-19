@@ -1,5 +1,7 @@
 package pages;
 
+import io.qameta.allure.Allure;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 
 import java.util.LinkedHashMap;
@@ -26,12 +28,14 @@ public class MyOrderPage extends CommonPage {
         waitForElementVisibility(By.xpath(SEARCH_INPUT));
     }
 
+    @Step("Search for order with exact ID: {0}")
     public void searchOrderWithExactId(String orderId) {
 //        driver.findElement(By.xpath(SEARCH_INPUT)).sendKeys(orderId);
 //        wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(ORDERS_TABLE_BODY), 1));
         setTextOnElement(By.xpath(SEARCH_INPUT), orderId);
         waitForElementToBe(By.xpath(ORDERS_TABLE_BODY), 1);
     }
+
 
     public Map<String, String> getOrderDetails() {
         Map<String, String> mapOfOrderItem = new LinkedHashMap<String, String>();
@@ -42,6 +46,7 @@ public class MyOrderPage extends CommonPage {
         mapOfOrderItem.put("Total", getTextFromElement(By.xpath(ORDER_TOTAL_COLUMN)));
         mapOfOrderItem.put("Status", getTextFromElement(By.xpath(ORDER_STATUS_COLUMN)));
 
+        Allure.step("Order details: " + mapOfOrderItem);
         return mapOfOrderItem;
     }
 }

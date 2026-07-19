@@ -1,6 +1,8 @@
 package testscripts;
 
 import constant.FilePaths;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
@@ -9,6 +11,7 @@ import utility.PropertyOperations;
 
 import java.util.Set;
 
+@Epic("Location")
 public class Tc1 extends TestBase {
 
     utility.PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
@@ -20,6 +23,7 @@ public class Tc1 extends TestBase {
 //        loginPage.doLogin();
 //    }
 
+    @Story("Story-1: Verify the location dropdown")
     @Test
     public void locationTest() {
         FindFoodPage findFoodPage = new FindFoodPage();

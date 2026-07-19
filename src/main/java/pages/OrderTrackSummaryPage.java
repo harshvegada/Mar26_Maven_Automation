@@ -1,5 +1,8 @@
 package pages;
 
+import io.qameta.allure.Allure;
+import io.qameta.allure.Step;
+import org.apache.xmlbeans.impl.xb.xsdschema.All;
 import org.openqa.selenium.By;
 
 import java.util.ArrayList;
@@ -32,6 +35,7 @@ public class OrderTrackSummaryPage extends CommonPage {
         String restaurantName = getTextFromElement(By.xpath(RESTAURANT_NAME)).replace("Restaurant:", "").trim();
         orderDetailList.add(restaurantName);
         orderDetailList.add(getTextFromElement(By.xpath(ORDER_TOTAL)));
+        Allure.step("Order details: " + orderDetailList);
         return orderDetailList;
     }
 
@@ -39,6 +43,7 @@ public class OrderTrackSummaryPage extends CommonPage {
         waitUntilWindowsCount(2);
         switchToWindowByTitle(ORDER_TRACK_SUMMARY_PAGE_TITLE);
         System.out.println("----------After Tab Switch, title of the page is : " + getPageTitle());
+        Allure.step("Switched to Track Order window with title: " + getPageTitle());
     }
 
     public boolean isOrderDelivered() {
@@ -49,9 +54,11 @@ public class OrderTrackSummaryPage extends CommonPage {
         } else if (className.contains("border-fd-brand text-fd-brand ring-4 ring-emerald-100")) {
             return true;
         }
+        Allure.step("Unable to determine order delivery status. Class attribute: " + className);
         return false;
     }
 
+    @Step("Check if 'Enjoy your meal!' text is present on the page")
     public boolean isEnjoyYourMeanTextPresent() {
 //        try{
 //            return driver.findElement(By.xpath(ENJOY_MEAL_TEXT)).isDisplayed();
@@ -61,6 +68,7 @@ public class OrderTrackSummaryPage extends CommonPage {
         return isElementDisplayed(By.xpath(ENJOY_MEAL_TEXT));
     }
 
+    @Step("Wait for order to be delivered (15 seconds)")
     public void waitForOrderToBeDelivered() {
         try {
             Thread.sleep(15000);

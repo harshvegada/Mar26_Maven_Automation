@@ -1,5 +1,7 @@
 package pages;
 
+import io.qameta.allure.Allure;
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
@@ -31,11 +33,13 @@ public class FindFoodPage extends CommonPage {
         waitUntilElementMoreThen(By.xpath(RESTAURANT_GRID), 1);
     }
 
+    @Step("Get all the locations from the location dropdown")
     public Set<String> getLocationsFromLocationDropdown() {
         List<String> filterOptions = getAllOptionsFromDropDown(By.xpath(LOCALITY_FILTER_XPATH));
         filterOptions.remove("All localities");
         System.out.println("Total location from dropdown " + filterOptions.size());
         System.out.println(filterOptions);
+        Allure.step("Total location from dropdown " + filterOptions.size());
         return new HashSet<>(filterOptions);
     }
 
@@ -47,6 +51,7 @@ public class FindFoodPage extends CommonPage {
             setOfLoation.add(locationText);
         }
         System.out.println(setOfLoation);
+        Allure.step("Total location from restaurant grid " + setOfLoation.size());
         return setOfLoation;
     }
 
@@ -55,6 +60,7 @@ public class FindFoodPage extends CommonPage {
 //        return driver.findElements(By.xpath(RESTAURANT_GRID)).size();
     }
 
+    @Step("Select location {0} from dropdown")
     public void setLocationInDropdown(String locationText) {
 //        WebElement locationDD = driver.findElement(By.xpath(LOCALITY_FILTER_XPATH));
 //        Select locationSelect = new Select(locationDD);
@@ -62,6 +68,7 @@ public class FindFoodPage extends CommonPage {
         selectByVisibleText(By.xpath(LOCALITY_FILTER_XPATH), locationText);
     }
 
+    @Step("Verify No restaurants label is displayed")
     public boolean isNoRestaurantsLabelIsDisplayed() {
 //        boolean flag = driver.findElement(By.xpath(NO_RESTAURANT_AVAILABEL_WITH_FILTER)).isDisplayed();
         return isElementDisplayed(By.xpath(NO_RESTAURANT_AVAILABEL_WITH_FILTER), false);
@@ -92,9 +99,11 @@ public class FindFoodPage extends CommonPage {
         for (int index = 0; index < arr.length - 1; index++) {
             restaurantName += arr[index] + " ";
         }
+        Allure.step("First restaurant having dishes is " + restaurantName.trim());
         return restaurantName.trim();
     }
 
+    @Step("Click on View & Order of the restaurant {0}")
     public void clickOnViewOrder(String restaurantName) {
 //        try {
 //            Thread.sleep(2000);
@@ -115,6 +124,8 @@ public class FindFoodPage extends CommonPage {
 //
 //        System.out.println(String.format(s, restaurantName, s2));
 //    }
+
+    @Step("Search for restaurant {0}")
     public void searchRestaurant(String restaurantName) {
         setTextOnElement(By.xpath("//input[@placeholder='Search for restaurants']"), restaurantName);
     }

@@ -1,5 +1,8 @@
 package pages;
 
+import io.qameta.allure.Allure;
+import io.qameta.allure.Step;
+import org.apache.xmlbeans.impl.xb.xsdschema.impl.AllImpl;
 import org.openqa.selenium.By;
 
 
@@ -21,19 +24,24 @@ public class OrderSummary_CheckoutPage extends CommonPage {
         waitForElementVisibility(By.xpath(CONTINUE_TO_PAYMENT_BTN));
     }
 
+    @Step("Click on Continue to Payment button")
     public void clickOnContinueToPaymentBtn() {
         clickOnElement(By.xpath(CONTINUE_TO_PAYMENT_BTN));
     }
 
+    @Step("Set delivery address to: {0}")
     public void setDeliveryAddress(String address) {
         setTextOnElement(By.xpath(DELIVERY_ADDRESS_INPUT), address);
     }
 
+    @Step("Set phone number to: {0}")
     public void setPhoneNum(String phNum) {
         setTextOnElement(By.xpath(PHONE_NUMBER_INPUT), phNum);
     }
 
     public String getTotalPayableAmt() {
-        return getTextFromElement(By.xpath(TOTAL_PAYABLE_AMOUNT));
+        String totalPayableAmt = getTextFromElement(By.xpath(TOTAL_PAYABLE_AMOUNT));
+        Allure.step("Total payable amount is: " + totalPayableAmt);
+        return totalPayableAmt;
     }
 }

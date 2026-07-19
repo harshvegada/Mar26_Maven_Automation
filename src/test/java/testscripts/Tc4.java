@@ -1,5 +1,7 @@
 package testscripts;
 
+import io.qameta.allure.Epic;
+import io.qameta.allure.Story;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -15,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+@Epic("Order Management with Data Driven Testing")
 public class Tc4 extends TestBase {
 
     PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
@@ -42,6 +45,7 @@ public class Tc4 extends TestBase {
     }
 
     @Test(dataProvider = "testData")
+    @Story("Story-2: Order Placement")
     public void verifyPlaceOrderFeature(Map<String, String> data) {
         FindFoodPage findFoodPage = new FindFoodPage();
         findFoodPage.waitForPageLoad();

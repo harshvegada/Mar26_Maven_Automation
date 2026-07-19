@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Allure;
 import org.openqa.selenium.By;
 
 /**
@@ -23,8 +24,10 @@ public class OrderSuccessPage extends CommonPage {
         waitForElementVisibility(By.xpath(ORDER_PLACED_HEADER));
     }
 
+
     public boolean isOrderPlacedDisplayed() {
 //        return driver.findElement(By.xpath(ORDER_PLACED_HEADER)).isDisplayed();
+        Allure.step("Checking if order placed header is displayed");
         return isElementDisplayed(By.xpath(ORDER_PLACED_HEADER), true);
     }
 
