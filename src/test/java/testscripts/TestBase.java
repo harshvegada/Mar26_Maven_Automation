@@ -13,7 +13,7 @@ public class TestBase {
 
     @BeforeMethod
     public void setup() {
-        BrowserActions.start(configProperty.getValue("URL"));
+        BrowserActions.start(configProperty.getValue(BrowserActions.getEnv() + ".URL"));
         LoginPage loginPage = new LoginPage();
         loginPage.doLogin();
     }

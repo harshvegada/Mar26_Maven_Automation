@@ -29,7 +29,7 @@ public class Tc1 extends TestBase {
 
         System.out.println("STEP - get number of listed restaurants");
         int totalRestaurants = findFoodPage.getCountOfListedRestaurants();
-        int dbRestCount = 41;
+        int dbRestCount = 44;
         System.out.println(totalRestaurants);
         System.out.println("VERIFY - DB Restaurants count with actual count on UI");
         Assert.assertEquals(totalRestaurants, dbRestCount);

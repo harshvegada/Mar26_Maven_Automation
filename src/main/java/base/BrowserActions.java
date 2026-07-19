@@ -6,6 +6,7 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -35,7 +36,7 @@ public abstract class BrowserActions {
 //    private BrowserActions(){}
 
     public static WebDriver start() {
-        return start("CHROME", "http://automationbykrishna.com");
+        return start(getBrowserName(), "http://automationbykrishna.com");
     }
 
     protected WebDriver getDriver() {
@@ -47,7 +48,14 @@ public abstract class BrowserActions {
     }
 
     public static WebDriver start(String url) {
-        return start("CHROME", url);
+        return start(getBrowserName(), url);
+    }
+
+    public static String getBrowserName() {
+        String browser = System.getProperty("browser");
+        browser = browser == null ? "chrome" : browser;
+        System.out.println("Browser =============> " + browser.toUpperCase());
+        return browser.toUpperCase();
     }
 
     public static WebDriver start(String browser, String url) {
@@ -59,6 +67,10 @@ public abstract class BrowserActions {
 
             case "EDGE":
                 driver = new EdgeDriver();
+                break;
+
+            case "FIREFOX":
+                driver = new FirefoxDriver();
                 break;
 
             default:
@@ -233,5 +245,12 @@ public abstract class BrowserActions {
 
     protected String getElementAttribute(By by, String attributeName) {
         return waitForElementVisibility(by).getAttribute(attributeName);
+    }
+
+    public static String getEnv() {
+        String env = System.getProperty("environment");
+        env = env == null ? "QA" : env; //To Handle when stand alone script runs
+        System.out.println("Env =============> " + env.toUpperCase());
+        return env.toUpperCase();
     }
 }

@@ -1,5 +1,6 @@
 package pages;
 
+import base.BrowserActions;
 import constant.FilePaths;
 import org.openqa.selenium.By;
 import utility.PropertyOperations;
@@ -23,10 +24,10 @@ public class LoginPage extends CommonPage {
 
     public void doLogin() {
         System.out.println("STEP - Enter Student id");
-        setTextOnElement(By.xpath(STUDENT_ID_INPUT), configProperty.getValue("STUDENTID"));
+        setTextOnElement(By.xpath(STUDENT_ID_INPUT), configProperty.getValue(BrowserActions.getEnv() + ".STUDENTID"));
 
         System.out.println("STEP - Enter Access code");
-        setTextOnElement(By.xpath(ACCESS_CODE_INPUT), configProperty.getValue("ACCESSCODE"));
+        setTextOnElement(By.xpath(ACCESS_CODE_INPUT), configProperty.getValue(BrowserActions.getEnv() + ".ACCESSCODE"));
 
         System.out.println("STEP - Click on continue button");
         clickOnElement(By.xpath(CONTINUE_BUTTON));
