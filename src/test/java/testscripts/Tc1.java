@@ -49,6 +49,8 @@ public class Tc1 extends TestBase {
         findFoodPage.setRestaurantInDropdown("veg");
         findFoodPage.setRatingInDropdown("4");
 
+        Assert.fail();
+
         SoftAssert softAssert = new SoftAssert();
         Allure.step("VERIFY - when no restaurant location selected, it should show No restaurants.");
         for (String location : availableLocationSet) {
