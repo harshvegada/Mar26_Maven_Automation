@@ -20,6 +20,9 @@ import java.util.TreeSet;
 public class FindFoodPage extends CommonPage {
 
     private final String LOCALITY_FILTER_XPATH = "//select[@data-testid='locality-dropdown']";
+    private final String RATING_FILTER_XPATH = "//select[@data-testid='rating-filter']";
+    private final String RESTAURANT_FILTER_XPATH = "//select[@data-testid='restType-filter']";
+
     private final String RESTAURANT_GRID = "//div[@id='restaurants-grid']/div";
     private final String RESTAURANT_LOCATIONS = "//div[@id='restaurants-grid']/div//p[contains(@class,'text-xs')]";
     private final String NO_RESTAURANT_AVAILABEL_WITH_FILTER = "//div[text()='No restaurants match your filters.']";
@@ -66,6 +69,16 @@ public class FindFoodPage extends CommonPage {
 //        Select locationSelect = new Select(locationDD);
 //        locationSelect.selectByVisibleText(locationText);
         selectByVisibleText(By.xpath(LOCALITY_FILTER_XPATH), locationText);
+    }
+
+    @Step("Select rating {0} from dropdown")
+    public void setRatingInDropdown(String rating) {
+        selectByValueText(By.xpath(RATING_FILTER_XPATH), rating);
+    }
+
+    @Step("Select restaurant type {0} from dropdown")
+    public void setRestaurantInDropdown(String resType) {
+        selectByValueText(By.xpath(RESTAURANT_FILTER_XPATH), resType);
     }
 
     @Step("Verify No restaurants label is displayed")

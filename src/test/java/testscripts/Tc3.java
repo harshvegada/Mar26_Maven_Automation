@@ -166,6 +166,8 @@ public class Tc3 extends TestBase {
         List<String> orderDetailsActualList = orderTrackSummaryPage.getOrderDetails();
         Assert.assertEquals(orderDetailsActualList, orderDetailsExpectedList);
 
+        orderTrackSummaryPage.waitForOrderToBeDelivered();
+
         System.out.println("VERIFY - food deliver status and respective message");
         boolean isOrderDeliveredFlag = orderTrackSummaryPage.isOrderDelivered();
         boolean isOrderDeliverTextFlag = orderTrackSummaryPage.isEnjoyYourMeanTextPresent();

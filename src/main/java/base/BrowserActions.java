@@ -80,7 +80,7 @@ public abstract class BrowserActions {
         driver.manage().window().maximize();
         driver.get(url);
 //		driver.manage().window().maximize();
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(16));
         actions = new Actions(driver);
         //driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         return driver;
@@ -197,6 +197,11 @@ public abstract class BrowserActions {
     protected void selectByVisibleText(By by, String dropDownVisibleText) {
         Select locationSelect = new Select(waitForElementVisibility(by));
         locationSelect.selectByVisibleText(dropDownVisibleText);
+    }
+
+    protected void selectByValueText(By by, String dropDownVisibleText) {
+        Select locationSelect = new Select(waitForElementVisibility(by));
+        locationSelect.selectByValue(dropDownVisibleText);
     }
 
     protected boolean isElementDisplayed(By by) {

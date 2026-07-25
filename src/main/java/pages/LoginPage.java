@@ -14,7 +14,7 @@ import utility.PropertyOperations;
  */
 public class LoginPage extends CommonPage {
 
-    utility.PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
+    PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
 
     private final String STUDENT_ID_INPUT = "//input[@data-testid='access-student-id']";
     private final String ACCESS_CODE_INPUT = "//input[@data-testid='access-code']";

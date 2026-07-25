@@ -22,7 +22,7 @@ public class OrderTrackSummaryPage extends CommonPage {
     private final String ORDER_NUMBER = "//div[@data-testid='track-order-number']";
     private final String RESTAURANT_NAME = "//div[@class='text-sm text-slate-600']/div[1]";
     private final String ORDER_TOTAL = "//div[@data-testid='track-order-total']";
-    private final String DELIVER_STATUS = "//div[@data-testid='track-step-delivered']/div[1]";
+    private final String DELIVER_STATUS = "//div[@data-testid='track-step-delivered']/div[2]";
     private final String ENJOY_MEAL_TEXT = "//span[contains(text(),'Delivered — Enjoy your meal!')]";
 
     public void waitForPageLoad() {
@@ -49,10 +49,10 @@ public class OrderTrackSummaryPage extends CommonPage {
     public boolean isOrderDelivered() {
 //        String className = driver.findElement(By.xpath(DELIVER_STATUS)).getAttribute("class");
         String className = getElementAttribute(By.xpath(DELIVER_STATUS), "class");
-        if (className.contains("border-slate-300 text-slate-400")) {
-            return false;
-        } else if (className.contains("border-fd-brand text-fd-brand ring-4 ring-emerald-100")) {
+        if (className.contains("font-semibold text-slate-700")) {
             return true;
+        } else if (className.contains("font-semibold text-slate-400")) {
+            return false;
         }
         Allure.step("Unable to determine order delivery status. Class attribute: " + className);
         return false;
@@ -68,10 +68,10 @@ public class OrderTrackSummaryPage extends CommonPage {
         return isElementDisplayed(By.xpath(ENJOY_MEAL_TEXT));
     }
 
-    @Step("Wait for order to be delivered (15 seconds)")
+    @Step("Wait for order to be delivered (16 seconds)")
     public void waitForOrderToBeDelivered() {
         try {
-            Thread.sleep(15000);
+            Thread.sleep(16000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
