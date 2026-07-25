@@ -26,7 +26,7 @@ public class TestBase {
 
         if (result.getStatus() == ITestResult.FAILURE) {
             System.out.println("Test case failed..!");
-            Allure.addAttachment(methodName, "image/jpeg", BrowserActions.takeScreenshotForAllure());
+            Allure.addAttachment(methodName, "image/jpeg", BrowserActions.takeScreenshotForAllure(),"jpg");
             BrowserActions.takeScreenshot(methodName + "_failed_method");
         }
 
