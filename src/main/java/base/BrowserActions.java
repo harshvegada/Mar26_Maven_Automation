@@ -156,6 +156,11 @@ public abstract class BrowserActions {
         }
     }
 
+    public static String takeScreenshotForAllure() {
+        TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
+        return takesScreenshot.getScreenshotAs(OutputType.BASE64);
+    }
+
     protected void setTextOnElement(WebElement element, String text) {
         WebElement ele = waitForElementVisibility(element, true);
         if (ele.isEnabled())
