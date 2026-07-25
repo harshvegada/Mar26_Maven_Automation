@@ -2,6 +2,7 @@ package base;
 
 import constant.FilePaths;
 import customexception.BrowserInvalidException;
+import io.qameta.allure.Attachment;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -156,6 +157,12 @@ public abstract class BrowserActions {
         }
     }
 
+//    public static byte[] takeScreenshotForAllure() {
+//        TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
+//        return takesScreenshot.getScreenshotAs(OutputType.BYTES);
+//    }
+
+    @Attachment(value = "{0}", type = "image/png")
     public static byte[] takeScreenshotForAllure() {
         TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
         return takesScreenshot.getScreenshotAs(OutputType.BYTES);
