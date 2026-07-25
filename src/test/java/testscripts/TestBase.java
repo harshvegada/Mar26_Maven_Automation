@@ -9,6 +9,8 @@ import constant.FilePaths;
 import pages.LoginPage;
 import utility.PropertyOperations;
 
+import java.io.ByteArrayInputStream;
+
 public class TestBase {
 
     PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
@@ -26,7 +28,7 @@ public class TestBase {
 
         if (result.getStatus() == ITestResult.FAILURE) {
             System.out.println("Test case failed..!");
-            Allure.addAttachment(methodName, "image/jpeg", BrowserActions.takeScreenshotForAllure(),"jpg");
+            Allure.addAttachment(methodName, "image/jpeg", new ByteArrayInputStream(BrowserActions.takeScreenshotForAllure()), ".jpg");
             BrowserActions.takeScreenshot(methodName + "_failed_method");
         }
 
