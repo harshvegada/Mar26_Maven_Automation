@@ -2,6 +2,7 @@ package testscripts;
 
 import base.BrowserActions;
 import constant.FilePaths;
+import io.qameta.allure.Allure;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -26,7 +27,7 @@ public class TestBase {
         if (result.getStatus() == ITestResult.FAILURE) {
             System.out.println("Test case failed..!");
 //            Allure.addAttachment(methodName, "image/jpeg", new ByteArrayInputStream(BrowserActions.takeScreenshotForAllure()), ".jpg");
-            BrowserActions.takeScreenshotForAllure();
+            BrowserActions.takeScreenshotForAllure(methodName);
             BrowserActions.takeScreenshot(methodName + "_failed_method");
         }
 

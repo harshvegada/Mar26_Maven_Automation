@@ -163,7 +163,7 @@ public abstract class BrowserActions {
 //    }
 
     @Attachment(value = "{0}", type = "image/png")
-    public static byte[] takeScreenshotForAllure() {
+    public static byte[] takeScreenshotForAllure(String methodName) {
         TakesScreenshot takesScreenshot = (TakesScreenshot) driver;
         return takesScreenshot.getScreenshotAs(OutputType.BYTES);
     }
@@ -269,5 +269,10 @@ public abstract class BrowserActions {
         env = env == null ? "QA" : env; //To Handle when stand alone script runs
         System.out.println("Env =============> " + env.toUpperCase());
         return env.toUpperCase();
+    }
+
+    protected void rightClickOnElement(By by) {
+        WebElement element = waitForElementVisibility(by);
+        actions.contextClick(element).build().perform();
     }
 }

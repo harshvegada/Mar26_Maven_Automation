@@ -21,6 +21,7 @@ public class LoginPage extends CommonPage {
     private final String CONTINUE_BUTTON = "//button[text()= 'Continue']";
     private final String CHOOSE_FOOD_APP = "//button[@data-testid='choose-food']";
     private final String USER_AUTO_FILL_BUTTON = "//button[@data-email='user@technocredits.com']";
+    private final String OWNER_AUTO_FILL_BUTTON = "//button[@data-email='owner.cafe@technocredits.com']";
     private final String LOGIN_BUTTON = "//button[@data-testid='login-submit-btn']";
 
     @Step("Login to the application with default credentials from config file")
@@ -50,12 +51,12 @@ public class LoginPage extends CommonPage {
         clickOnElement(By.xpath(LOGIN_BUTTON));
     }
 
-    public void doLogin(String accessCode, String studentId) {
+    public void doLoginForOwner() {
         System.out.println("STEP - Enter Student id");
-        setTextOnElement(By.xpath(STUDENT_ID_INPUT), studentId);
+        setTextOnElement(By.xpath(STUDENT_ID_INPUT), configProperty.getValue(BrowserActions.getEnv() + ".STUDENTID"));
 
         System.out.println("STEP - Enter Access code");
-        setTextOnElement(By.xpath(ACCESS_CODE_INPUT), accessCode);
+        setTextOnElement(By.xpath(ACCESS_CODE_INPUT), configProperty.getValue(BrowserActions.getEnv() + ".ACCESSCODE"));
 
         System.out.println("STEP - Click on continue button");
         clickOnElement(By.xpath(CONTINUE_BUTTON));
@@ -64,7 +65,7 @@ public class LoginPage extends CommonPage {
         clickOnElement(By.xpath(CHOOSE_FOOD_APP));
 
         System.out.println("STEP - Click on AutoFill & SignIn as customer");
-        clickOnElement(By.xpath(USER_AUTO_FILL_BUTTON));
+        clickOnElement(By.xpath(OWNER_AUTO_FILL_BUTTON));
 
         //System.out.println("STEP - Enter email");
         //driver.findElement(By.xpath("//input[@data-testid='login-email']")).sendKeys("raghu.customer@technocredits.com");
