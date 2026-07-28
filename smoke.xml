@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="All Test Suite">
-    <test verbose="2" preserve-order="true" name="Tc1">
+<suite name="All Test Suite" parallel="methods" data-provider-thread-count="2" thread-count="2">
+
+    <test verbose="2" preserve-order="true" name="OrderManagementDataDrivenTest">
         <classes>
-            <class name="testscripts.Tc1">
+            <class name="testscripts.OrderManagementDataDrivenTest">
                 <methods>
-                    <include name="locationTest"/>
+                    <include name="verifyPlaceOrderFeature"/>
                 </methods>
             </class>
         </classes>
     </test>
+
 </suite>

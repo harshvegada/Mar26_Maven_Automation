@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 @Epic("Order Management with Data Driven Testing")
-public class Tc3 extends TestBase {
+public class OrderManagementTest extends TestBase {
 
     PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
 

@@ -16,7 +16,7 @@ import java.util.Map;
 
 
 @Epic("Order Management")
-public class Tc2_1 extends TestBase {
+public class OrderTest extends TestBase {
 
     PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
 
@@ -158,5 +158,6 @@ public class Tc2_1 extends TestBase {
         orderStatusList.add("Cancelled");
         return orderStatusList;
     }
+
 
 }

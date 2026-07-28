@@ -1,20 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite name="All Test Suite">
-    <test verbose="2" preserve-order="true" name="Tc2_1">
+<suite name="All Test Suite" parallel="methods" thread-count="2">
+    <test verbose="2" preserve-order="true" name="FileUploadTest">
         <classes>
-            <class name="testscripts.Tc2_1">
+            <class name="testscripts.FileUploadTest">
+                <methods>
+                    <include name="uploadImageForRestaurant"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test verbose="2" preserve-order="true" name="LocationTest">
+        <classes>
+            <class name="testscripts.LocationTest">
+                <methods>
+                    <include name="locationTest"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test verbose="2" preserve-order="true" name="OrderManagementDataDrivenTest">
+        <classes>
+            <class name="testscripts.OrderManagementDataDrivenTest">
                 <methods>
                     <include name="verifyPlaceOrderFeature"/>
                 </methods>
             </class>
         </classes>
     </test>
-    <test verbose="2" preserve-order="true" name="Tc1">
+    <test verbose="2" preserve-order="true" name="OrderManagementTest">
         <classes>
-            <class name="testscripts.Tc1">
+            <class name="testscripts.OrderManagementTest">
                 <methods>
-                    <include name="locationTest"/>
+                    <include name="verifyPlaceOrderFeature"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+    <test verbose="2" preserve-order="true" name="OrderTest">
+        <classes>
+            <class name="testscripts.OrderTest">
+                <methods>
+                    <include name="verifyPlaceOrderFeature"/>
                 </methods>
             </class>
         </classes>
