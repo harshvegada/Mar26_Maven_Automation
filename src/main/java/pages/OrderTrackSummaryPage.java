@@ -23,7 +23,7 @@ public class OrderTrackSummaryPage extends CommonPage {
     private final String RESTAURANT_NAME = "//div[@class='text-sm text-slate-600']/div[1]";
     private final String ORDER_TOTAL = "//div[@data-testid='track-order-total']";
     private final String DELIVER_STATUS = "//div[@data-testid='track-step-delivered']/div[2]";
-    private final String ENJOY_MEAL_TEXT = "//span[contains(text(),'Delivered — Enjoy your meal!')]";
+    private final String ENJOY_MEAL_TEXT = "//span[contains(text(),'Enjoy your meal!')]";
 
     public void waitForPageLoad() {
         waitForElementVisibility(By.xpath(ORDER_NUMBER_HEADER));

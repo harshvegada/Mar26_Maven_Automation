@@ -44,7 +44,7 @@ public class RestauarantMenuPage extends CommonPage {
     public void setQuantityOfGivenDish(String dish, int quantity) {
         clickOnElement(By.xpath(String.format(DISH_QUANTITY_INPUT, dish)));
         for (int count = 1; count <= quantity; count++) {
-            actions.sendKeys(Keys.ARROW_UP).perform();
+            actionsThreadLocal.get().sendKeys(Keys.ARROW_UP).perform();
         }
     }
 

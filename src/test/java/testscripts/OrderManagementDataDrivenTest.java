@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 @Epic("Order Management with Data Driven Testing")
-public class Tc4 extends TestBase {
+public class OrderManagementDataDrivenTest extends TestBase {
 
     PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
 
@@ -29,7 +29,7 @@ public class Tc4 extends TestBase {
 //        loginPage.doLogin();
 //    }
 
-    @DataProvider(name = "testData")
+    @DataProvider(name = "testData", parallel = true)
     public Object[][] getData() throws IOException {
         List<Map<String, String>> data = ExcelOperations.readExcel(FilePaths.TEST_DATA_EXCEL_FILE_PATH, "Sheet1");
         Object objData[][] = new Object[data.size()][1];
@@ -39,7 +39,6 @@ public class Tc4 extends TestBase {
 //                continue;
 //            }
             objData[i][0] = data.get(i);
-
         }
         return objData;
     }
