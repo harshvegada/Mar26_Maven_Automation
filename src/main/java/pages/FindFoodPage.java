@@ -64,7 +64,7 @@ public class FindFoodPage extends CommonPage {
     }
 
     @Step("Select location {0} from dropdown")
-    public void setLocationInDropdown(String locationText) {
+    public void selectLocationFromAutoSuggestion(String locationText) {
 //        WebElement locationDD = driver.findElement(By.xpath(LOCALITY_FILTER_XPATH));
 //        Select locationSelect = new Select(locationDD);
 //        locationSelect.selectByVisibleText(locationText);

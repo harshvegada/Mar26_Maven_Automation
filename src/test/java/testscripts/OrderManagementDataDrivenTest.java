@@ -50,7 +50,7 @@ public class OrderManagementDataDrivenTest extends TestBase {
         findFoodPage.waitForPageLoad();
 
         System.out.println("STEP - Select location as Baner");
-        findFoodPage.setLocationInDropdown(data.get("locality"));
+        findFoodPage.selectLocationFromAutoSuggestion(data.get("locality"));
 
 //        System.out.println("Get the name of the first restaurant having dishes");
 //        String restaurantName = findFoodPage.getFirstRestaurantNameHavingDishes();

@@ -27,7 +27,7 @@ public class OrderTest extends TestBase {
         findFoodPage.waitForPageLoad();
 
         System.out.println("STEP - Select location as Baner");
-        findFoodPage.setLocationInDropdown("Baner");
+        findFoodPage.selectLocationFromAutoSuggestion("Baner");
 
         System.out.println("Get the name of the first restaurant having dishes");
         String restaurantName = findFoodPage.getFirstRestaurantNameHavingDishes();

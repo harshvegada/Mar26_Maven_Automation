@@ -6,8 +6,10 @@ import io.qameta.allure.Attachment;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
@@ -59,11 +61,24 @@ public abstract class BrowserActions {
         return browser.toUpperCase();
     }
 
+    public static String getExecutionMode() {
+        String executionMode = System.getProperty("executionMode");//Headless or Headed
+        executionMode = executionMode == null ? "" : executionMode;
+        System.out.println("Execution Mode =============> " + executionMode.toUpperCase());
+        return executionMode.toUpperCase();
+    }
+
     public static WebDriver start(String browser, String url) {
         System.out.println("STEP - Launch browser & hit url");
+        String mode = getExecutionMode();
         switch (browser.toUpperCase()) {
             case "CHROME":
-                driverThreadLocal.set(new ChromeDriver());
+                ChromeOptions option = new ChromeOptions();
+//                if (mode.length() != 0) {
+//                    option.addArguments("--headless");
+//                }
+                option.addArguments("--start-maximized");
+                driverThreadLocal.set(new ChromeDriver(option));
                 break;
 
             case "EDGE":
@@ -71,6 +86,8 @@ public abstract class BrowserActions {
                 break;
 
             case "FIREFOX":
+                FirefoxOptions options = new FirefoxOptions();
+                options.addArguments("--headless");
                 driverThreadLocal.set(new FirefoxDriver());
                 break;
 
@@ -78,7 +95,7 @@ public abstract class BrowserActions {
                 throw new BrowserInvalidException("Given browser not supported");
         }
 
-        driverThreadLocal.get().manage().window().maximize();
+//        driverThreadLocal.get().manage().window().maximize();
         driverThreadLocal.get().get(url);
 //		driverThreadLocal.manage().window().maximize();
         waitThreadLocal.set(new WebDriverWait(driverThreadLocal.get(), Duration.ofSeconds(16)));

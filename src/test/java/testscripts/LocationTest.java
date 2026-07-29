@@ -49,7 +49,7 @@ public class LocationTest extends TestBase {
         SoftAssert softAssert = new SoftAssert();
         Allure.step("VERIFY - when no restaurant location selected, it should show No restaurants.");
         for (String location : availableLocationSet) {
-            findFoodPage.setLocationInDropdown(location);
+            findFoodPage.selectLocationFromAutoSuggestion(location);
             boolean flag = findFoodPage.isNoRestaurantsLabelIsDisplayed();
             softAssert.assertTrue(flag, location + ", no restaurant label was not displayed");
         }
@@ -63,7 +63,7 @@ public class LocationTest extends TestBase {
         findFoodPage.waitForPageLoad();
 
         System.out.println("STEP - Select location as Baner");
-        findFoodPage.setLocationInDropdown("Baner");
+        findFoodPage.selectLocationFromAutoSuggestion("Baner");
 
         System.out.println("Get the name of the first restaurant having dishes");
         String restaurantName = findFoodPage.getFirstRestaurantNameHavingDishes();

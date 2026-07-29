@@ -67,6 +67,7 @@
                     <systemPropertyVariables>
                         <environment>${env}</environment>
                         <browser>${browserName}</browser>
+                        <executionMode>${executionMode}</executionMode>
                         <!--                        <os>${os}</os>-->
                         <!--                        <executionMode>${executionMode}</executionMode>-->
                     </systemPropertyVariables>

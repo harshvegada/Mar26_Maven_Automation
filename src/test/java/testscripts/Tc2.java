@@ -37,7 +37,7 @@ public class Tc2 {
     public void verifyPlaceOrderFeature() {
         System.out.println("STEP - Select location as Baner");
         FindFoodPage findFoodPage = new FindFoodPage();
-        findFoodPage.setLocationInDropdown("Baner");
+        findFoodPage.selectLocationFromAutoSuggestion("Baner");
 
         System.out.println("STEP - Click on View & Order of the restaurants having dishes");
         driver.findElement(By.xpath("(//div[@data-testid = 'restaurants-grid']//p[not(contains(text(),' 0 dishes'))]/following::a[1])[1]")).click();
