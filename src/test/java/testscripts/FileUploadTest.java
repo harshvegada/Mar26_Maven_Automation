@@ -3,7 +3,6 @@ package testscripts;
 import base.BrowserActions;
 import constant.FilePaths;
 import io.qameta.allure.Allure;
-import org.apache.xmlbeans.impl.xb.xsdschema.All;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;

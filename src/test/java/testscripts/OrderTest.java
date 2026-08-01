@@ -9,6 +9,7 @@ import org.testng.asserts.SoftAssert;
 import pages.*;
 import utility.DateTimeUtility;
 import utility.PropertyOperations;
+import listeners.TestCaseRetryAnalyzerOnkar;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,7 @@ public class OrderTest extends TestBase {
 
     PropertyOperations configProperty = new PropertyOperations(FilePaths.CONFIG_FILE_PATH);
 
-    @Test
+    @Test(retryAnalyzer = TestCaseRetryAnalyzerOnkar.class)
     @Story("Story-1: Order Placement")
     public void verifyPlaceOrderFeature() {
         FindFoodPage findFoodPage = new FindFoodPage();
